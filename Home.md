@@ -146,3 +146,88 @@ int main() {
     inorderTraversal(root);
 
     freeAVLTree(root); return 0; }`
+
+
+
+
+Q2)Write a program in C to implement a binary tree and perform a real-time pre-order traversal on the tree.
+`#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node* left;
+    struct Node* right;
+};
+
+struct Node* createNode(int data) {
+    struct Node* newNode = (struct Node*)malloc(sizeof(struct Node));
+    newNode->data = data;
+    newNode->left = NULL;
+    newNode->right = NULL;
+    return newNode;
+}
+
+void preOrderTraversal(struct Node* root) {
+    if (root == NULL)
+        return;
+
+    printf("%d ", root->data);
+    preOrderTraversal(root->left);
+    preOrderTraversal(root->right);
+}
+
+struct Node* buildTree() {
+    struct Node* root = NULL;
+    int data;
+    char choice;
+
+    do {
+        printf("Enter data for a node: ");
+        scanf("%d", &data);
+
+        struct Node* newNode = createNode(data);
+
+        if (root == NULL)
+            root = newNode;
+        else {
+            struct Node* current = root;
+            struct Node* parent;
+            while (1) {
+                parent = current;
+
+                if (data < parent->data) {
+                    current = current->left;
+
+                    if (current == NULL) {
+                        parent->left = newNode;
+                        break;
+                    }
+                } else {
+                    current = current->right;
+
+                    if (current == NULL) {
+                        parent->right = newNode;
+                        break;
+                    }
+                }
+            }
+        }
+
+        printf("Do you want to add more nodes? (y/n): ");
+        scanf(" %c", &choice);
+    } while (choice == 'y' || choice == 'Y');
+
+    return root;
+}
+
+int main() {
+    printf("Build a Binary Tree\n");
+    struct Node* root = buildTree();
+
+    printf("\nReal-time Pre-order Traversal:\n");
+    preOrderTraversal(root);
+
+    return 0;
+}
+`
