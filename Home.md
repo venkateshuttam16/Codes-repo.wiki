@@ -3,7 +3,7 @@
 
 Q1)Develop a Contact Management System that efficiently stores and manages a large number of contacts. The system should provide functionalities for adding, deleting, searching, and displaying contacts. The contacts should be stored in a balanced manner to optimize performance. The system should store contact information such as phone number, name, and email. Users should be able to add contacts, delete contacts by phone number, search for contacts by phone number, and display all contacts in sorted order based on phone numbers.
 Code:-
-#include <stdio.h>
+`#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -145,4 +145,4 @@ int main() {
     printf("\nContacts in the AVL tree:\n");
     inorderTraversal(root);
 
-    freeAVLTree(root); return 0; }
+    freeAVLTree(root); return 0; }`
